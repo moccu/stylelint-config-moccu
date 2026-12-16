@@ -3,9 +3,20 @@
   "version": "3.0.0",
   "description": "The stylelint config we use at Moccu.",
   "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./lib": "./lib/index.js",
+    "./lib/index.js": "./lib/index.js",
+    "./tailwindcss": "./tailwindcss/index.js",
+    "./tailwindcss/index.js": "./tailwindcss/index.js",
+    "./vue": "./vue/index.js",
+    "./vue/index.js": "./vue/index.js",
+    "./package.json": "./package.json"
+  },
   "files": [
     "lib",
-    "tailwindcss"
+    "tailwindcss",
+    "vue"
   ],
   "author": "Moccu GmbH & Co. KG",
   "license": "MIT",
@@ -18,9 +29,15 @@
     "stylelint-config"
   ],
   "scripts": {
-    "test": "stylelint \"./tests/**/*.{css,scss}\" --config lib/index.js"
+    "test": "npm run test:scss && npm run test:tailwindcss && npm run test:vue",
+    "test:scss": "stylelint \"./tests/*.scss\" --config @moccu/stylelint-config",
+    "test:tailwindcss": "stylelint \"./tests/tailwindcss/*.css\" --config @moccu/stylelint-config/tailwindcss",
+    "test:vue": "stylelint \"./tests/vue/*.{vue,css}\" --config @moccu/stylelint-config/vue"
   },
   "dependencies": {
+    "postcss-html": "^2.0.1",
+    "stylelint-config-html": "^2.0.0",
+    "stylelint-config-recommended": "^19.1.0",
     "stylelint-config-sass-guidelines": "^14.0.0",
     "stylelint-order": "^9.0.0"
   },

@@ -1,24 +1,72 @@
 'use strict';
 
 module.exports = {
-	extends: '@moccu/stylelint-config',
+	extends: 'stylelint-config-recommended',
 	rules: {
 		'at-rule-no-unknown': [
 			true,
 			{
 				ignoreAtRules: [
-					'tailwind',
+					// Tailwind CSS 3 and 4
 					'apply',
-					'extends',
+					'config',
 					'layer',
-					'variants',
+					// Tailwind CSS 4
+					'custom-variant',
+					'plugin',
+					'reference',
+					'slot',
+					'source',
+					'theme',
+					'utility',
+					'variant',
+					// Tailwind CSS 3
 					'responsive',
-					'screen'
+					'screen',
+					'tailwind',
+					'variants'
 				]
 			}
 		],
-		'no-descending-specificity': null,
-		'scss/at-rule-no-unknown': null
+		'at-rule-prelude-no-invalid': [
+			true,
+			{
+				ignoreAtRules: [
+					'apply'
+				]
+			}
+		],
+		'declaration-property-value-no-unknown': [
+			true,
+			{
+				ignoreProperties: {
+					// e.g. `--spacing(4)`, `--alpha(…)`, `theme(…)`
+					'/.+/': [
+						'/--[a-z-]+\\(/',
+						'/theme\\(/'
+					]
+				}
+			}
+		],
+		'function-no-unknown': [
+			true,
+			{
+				ignoreFunctions: [
+					'/^--/',
+					'theme'
+				]
+			}
+		],
+		'nesting-selector-no-missing-scoping-root': [
+			true,
+			{
+				ignoreAtRules: [
+					'custom-variant',
+					'utility',
+					'variant'
+				]
+			}
+		],
+		'no-descending-specificity': null
 	}
-}
- 
+};

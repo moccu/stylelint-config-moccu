@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@reference '../app.css';
+
+@source '../node_modules/ui';
+
+@plugin '@tailwindcss/typography';
+
+@config '../../tailwind.config.js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@custom-variant any-hover {
+	@media (any-hover: hover) {
+		&:hover {
+			@slot;
+		}
+	}
+}
+
+@theme {
+	--color-*: initial;
+	--color-brand: #00843d;
+	--breakpoint-menu: 64rem;
+}
+
+@theme inline {
+	--font-sans: var(--font-inter);
+}
+
+@utility content-px {
+	padding-inline: --spacing(4);
+}
+
+@utility tab-* {
+	tab-size: --value(integer);
+}
+
+.card {
+	@apply rounded-xl;
+	margin: --spacing(4);
+	background-color: --alpha(var(--color-brand) / 50%);
+
+	@variant dark {
+		@apply bg-black;
+	}
+}
