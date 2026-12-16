@@ -45,3 +45,14 @@
 		@apply bg-black;
 	}
 }
+
+@media (width >= theme(--breakpoint-sm)) {
+	.card {
+		width: calc(100% - --spacing(4));
+	}
+}
+
+@utility text-* {
+	font-size: --value(--text-*, [length]);
+	line-height: --modifier(--leading-*, [length], [*]);
+}

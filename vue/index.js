@@ -31,11 +31,24 @@ module.exports = {
 				]
 			}
 		],
+		// CSS Modules: `composes`, `:export`
+		'property-no-unknown': [
+			true,
+			{
+				ignoreProperties: [
+					'composes'
+				],
+				ignoreSelectors: [
+					':export'
+				]
+			}
+		],
 		'selector-pseudo-class-no-unknown': [
 			true,
 			{
 				ignorePseudoClasses: [
 					'deep',
+					'export',
 					'global',
 					'slotted'
 				]

@@ -11,3 +11,9 @@
 		}
 	}
 }
+
+@media screen(sm) {
+	.card {
+		width: calc(100% - theme('spacing.4'));
+	}
+}

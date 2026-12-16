@@ -33,3 +33,17 @@ const color = '#ffffff';
 	display: none;
 }
 </style>
+
+<style module>
+.base {
+	color: black;
+}
+
+.link {
+	composes: base;
+}
+
+:export {
+	primary: black;
+}
+</style>

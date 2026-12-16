@@ -57,6 +57,16 @@ module.exports = {
 				]
 			}
 		],
+		'media-query-no-invalid': [
+			true,
+			{
+				ignoreFunctions: [
+					'screen',
+					'theme',
+					'--theme'
+				]
+			}
+		],
 		'nesting-selector-no-missing-scoping-root': [
 			true,
 			{
